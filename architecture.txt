@@ -1,0 +1,60 @@
+
+# GovIntel System Architecture
+
+GovIntel is a multi-modal platform designed for the last-mile delivery of government schemes in rural India.
+
+## 1. Overview
+The system bridges the gap between complex government policy rules and rural citizens with low literacy. It features a Rule-Based Eligibility Engine and an ML-powered Confidence Classifier.
+
+## 2. ASCII Architecture Diagram
+
+      +-------------------------------------------------------+
+      |                   GovIntel Frontend                   |
+      |   (React + Tailwind + TypeScript + Recharts + D3)     |
+      +----------+--------------------------+-----------------+
+                 |                          |
+                 v                          v
+      +----------------------+     +--------------------------+
+      |   Villager Module    |     |   Admin/Policy Module    |
+      | - Voice/Text Query   |     | - Analytics Dashboards   |
+      | - Profile Mgmt       |     | - Rule Editor            |
+      | - Scheme Discovery   |     | - Rejection Analytics    |
+      +----------+-----------+     +------------+-------------+
+                 |                              |
+                 +--------------+---------------+
+                                |
+      +-------------------------v-------------------------+
+      |                  Business Logic                   |
+      | - Gemini AI (Reasoning, Extraction, Chat)         |
+      | - JSON Rule Engine (Eligibility Validation)       |
+      | - ML Classifier (Confidence Scoring)              |
+      +-------------------------+-------------------------+
+                                |
+      +-------------------------v-------------------------+
+      |                  Data Layer                       |
+      | - FastAPI (REST API Backend)                      |
+      | - PostgreSQL (User Profiles, Applications)        |
+      | - Synthetic Rural Dataset (Analysis)              |
+      +---------------------------------------------------+
+
+## 3. Database ER Diagram (Simplified)
+
+[User] (1)---(N) [Application]
+  - id (PK)         - id (PK)
+  - name            - user_id (FK)
+  - age             - scheme_id (FK)
+  - caste           - status (Pending/Approved/Rejected)
+  - income          - submission_date
+  - district        - rejection_reason
+
+[Scheme] (1)---(N) [Application]
+  - id (PK)
+  - name
+  - category
+  - rules_json (The eligibility logic)
+
+## 4. User Flow
+1. Landing: Choose Language (Hindi/English).
+2. Mode Selection: Citizen or Administrator.
+3. Citizen: Enter profile -> Query AI for schemes -> View Eligibility Score -> One-click Apply.
+4. Admin: View District heatmap -> Analyze funnel drop-offs -> Edit Scheme Rules.

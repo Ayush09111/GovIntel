@@ -1,0 +1,7 @@
+{
+  "name": "GovIntel - Unified Rural Governance Platform",
+  "description": "A production-grade platform for rural Indian villagers to check scheme eligibility using AI and for government admins to monitor data analytics and policy impact.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
